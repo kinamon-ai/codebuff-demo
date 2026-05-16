@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codebuff デモアプリケーション</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <h1>✨ Codebuff デモ</h1>
+      <p class="subtitle">全機能テスト用サンプルプロジェクト</p>
+    </div>
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="todo">✅ Todo</button>
+      <button class="tab-btn" data-tab="calculator">🔢 電卓</button>
+      <button class="tab-btn" data-tab="greeting">👋 挨拶</button>
+      <button class="tab-btn" data-tab="data">📊 データ</button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- Todo タブ -->
+    <section id="todo" class="tab-content active">
+      <div class="card">
+        <h2>Todo リスト</h2>
+        <div class="todo-input-group">
+          <input type="text" id="todo-input" placeholder="新しいタスクを入力..." />
+          <button id="todo-add-btn" class="btn primary">追加</button>
+        </div>
+        <ul id="todo-list" class="todo-list"></ul>
+        <div class="todo-stats">
+          <span id="todo-count">0 件のタスク</span>
+          <button id="todo-clear-btn" class="btn small danger">完了済みを削除</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 電卓 タブ -->
+    <section id="calculator" class="tab-content">
+      <div class="card">
+        <h2>電卓</h2>
+        <div class="calc-display" id="calc-display">0</div>
+        <div class="calc-buttons">
+          <button class="calc-btn" data-value="7">7</button>
+          <button class="calc-btn" data-value="8">8</button>
+          <button class="calc-btn" data-value="9">9</button>
+          <button class="calc-btn operator" data-value="/">÷</button>
+          <button class="calc-btn" data-value="4">4</button>
+          <button class="calc-btn" data-value="5">5</button>
+          <button class="calc-btn" data-value="6">6</button>
+          <button class="calc-btn operator" data-value="*">×</button>
+          <button class="calc-btn" data-value="1">1</button>
+          <button class="calc-btn" data-value="2">2</button>
+          <button class="calc-btn" data-value="3">3</button>
+          <button class="calc-btn operator" data-value="-">−</button>
+          <button class="calc-btn" data-value="0">0</button>
+          <button class="calc-btn" data-value=".">.</button>
+          <button class="calc-btn" id="calc-equals">=</button>
+          <button class="calc-btn operator" data-value="+">+</button>
+          <button class="calc-btn clear" id="calc-clear">C</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 挨拶 タブ -->
+    <section id="greeting" class="tab-content">
+      <div class="card">
+        <h2>多言語挨拶ジェネレーター</h2>
+        <div class="greeting-controls">
+          <input type="text" id="greeting-name" placeholder="あなたの名前..." />
+          <select id="greeting-lang">
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="en">🇺🇸 英語</option>
+            <option value="fr">🇫🇷 フランス語</option>
+            <option value="de">🇩🇪 ドイツ語</option>
+            <option value="es">🇪🇸 スペイン語</option>
+            <option value="ko">🇰🇷 韓国語</option>
+            <option value="zh">🇨🇳 中国語</option>
+          </select>
+          <button id="greeting-btn" class="btn primary">挨拶する</button>
+        </div>
+        <div id="greeting-output" class="greeting-output"></div>
+      </div>
+    </section>
+
+    <!-- データ タブ -->
+    <section id="data" class="tab-content">
+      <div class="card">
+        <h2>模擬データフェッチャー</h2>
+        <div class="data-controls">
+          <select id="data-type">
+            <option value="users">👤 ユーザー一覧</option>
+            <option value="posts">📝 投稿一覧</option>
+            <option value="products">🛒 商品一覧</option>
+          </select>
+          <button id="data-fetch-btn" class="btn primary">データ取得</button>
+        </div>
+        <div id="data-output" class="data-output">
+          <p class="hint">データタイプを選んで「データ取得」を押してください</p>
+        </div>
+        <div id="data-loading" class="data-loading hidden">読み込み中...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Codebuff 能力テストデモ &copy; 2024</p>
+    <a href="scenarios/" class="scenarios-link" style="display:inline-block;margin-top:0.5rem;color:var(--primary-light);text-decoration:none;font-size:0.85rem;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+      🧪 全13カテゴリのテストシナリオを試す →
+    </a>
+  </footer>
+
+  <script src="src/calculator.js"></script>
+  <script src="src/greeting.js"></script>
+  <script src="src/data-fetcher.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

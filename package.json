@@ -1,0 +1,12 @@
+{
+  "name": "codebuff-demo",
+  "version": "1.0.0",
+  "description": "Codebuff 全機能テスト用サンプルプロジェクト",
+  "main": "app.js",
+  "scripts": {
+    "test": "node tests/test-calculator.js",
+    "start": "npx serve ."
+  },
+  "keywords": ["codebuff", "demo", "test"],
+  "license": "MIT"
+}

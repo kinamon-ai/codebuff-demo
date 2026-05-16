@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codebuff 全機能テストシナリオ - インタラクティブガイド</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧪</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <!-- CSS フォールバック: 外部CSSが読み込めなかった場合の最低限のスタイル -->
+  <style>
+    /* フォールバックスタイル - 基本のレイアウトと配色のみ */
+    body.critical-fallback {
+      background: #0a0a1a !important;
+      color: #e0e0f0 !important;
+      font-family: 'Segoe UI', system-ui, sans-serif !important;
+      margin: 0 auto !important;
+      padding: 20px !important;
+      max-width: 960px !important;
+    }
+    body.critical-fallback h1 { color: #a29bfe !important; }
+    body.critical-fallback h2 { color: #a29bfe !important; }
+    body.critical-fallback a { color: #6c5ce7 !important; }
+    body.critical-fallback .sidebar { display: none !important; }
+    body.critical-fallback .main-content { margin-left: 0 !important; }
+    body.critical-fallback .view { display: block !important; padding: 1rem !important; }
+    body.critical-fallback .scenario-card {
+      background: #14142b !important;
+      border: 1px solid #2a2a4a !important;
+      border-radius: 8px !important;
+      padding: 16px !important;
+      margin-bottom: 12px !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- サイドバー -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1>🧪 Codebuff</h1>
+      <p class="sidebar-subtitle">全機能テストシナリオ</p>
+    </div>
+    <nav class="sidebar-nav" id="category-list"></nav>
+    <div class="sidebar-footer">
+      <a href="../" class="back-link">← デモアプリに戻る</a>
+    </div>
+  </aside>
+
+  <!-- メインコンテンツ -->
+  <main class="main-content" id="main-content">
+    <!-- ウェルカム画面 -->
+    <section id="welcome-view" class="view active">
+      <div class="welcome-hero">
+        <div class="hero-icon">✨</div>
+        <h1>Codebuff 全機能テストシナリオ</h1>
+        <p class="hero-desc">
+          このインタラクティブガイドでは、Codebuff（freebuff）の<strong>全13カテゴリ</strong>の機能を
+          ブラウザ上で体験できます。各シナリオには実際のプロンプトと、実行結果のシミュレーションが含まれています。
+        </p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">13</span>
+            <span class="stat-label">カテゴリ</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">30+</span>
+            <span class="stat-label">シナリオ</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">10+</span>
+            <span class="stat-label">エージェント</span>
+          </div>
+        </div>
+        <p class="hero-hint">← サイドバーからカテゴリを選んで開始</p>
+      </div>
+      <div class="category-grid" id="category-grid"></div>
+    </section>
+
+    <!-- カテゴリ詳細ビュー -->
+    <section id="category-view" class="view">
+      <header class="category-header" id="category-header">
+        <button class="btn-back" id="btn-back-to-home">← 一覧に戻る</button>
+        <div class="category-title-group">
+          <span class="category-icon" id="category-icon"></span>
+          <h2 id="category-title"></h2>
+        </div>
+        <p class="category-desc" id="category-desc"></p>
+      </header>
+
+      <!-- プログレスバー -->
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-bar"></div>
+        <span class="progress-text" id="progress-text">0/0 完了</span>
+      </div>
+
+      <!-- シナリオカード一覧 -->
+      <div class="scenario-list" id="scenario-list"></div>
+    </section>
+  </main>
+
+  <!-- モーダル -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-header">
+        <span class="modal-badge" id="modal-badge"></span>
+        <h3 id="modal-title"></h3>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- CSS 読み込みチェック: スタイルが適用されていなければフォールバックを有効化 -->
+  <script>
+    (function() {
+      var testEl = document.createElement('div');
+      testEl.style.cssText = 'position:fixed;top:-999px;left:-999px;width:100px;height:100px;background:var(--bg, red);';
+      document.body.appendChild(testEl);
+      var bg = getComputedStyle(testEl).backgroundColor;
+      document.body.removeChild(testEl);
+      // CSS変数(--bg)が効いていれば background は rgb(10, 10, 26) になる
+      // 効いていなければ 'red' (= rgb(255,0,0)) になる
+      if (bg === 'rgb(255, 0, 0)' || bg === 'red') {
+        document.body.classList.add('critical-fallback');
+        console.warn('CSS stylesheet failed to load - using inline fallback styles');
+      }
+    })();
+  </script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
